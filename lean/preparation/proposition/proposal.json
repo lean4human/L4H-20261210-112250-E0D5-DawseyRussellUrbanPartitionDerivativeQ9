@@ -1,0 +1,107 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $\\lambda$ and $\\lambda'$ be any two distinct integer partitions.",
+      "id": "distinct-partition-pair",
+      "lean_fragment": "∀ (n m : ℕ) (l : Nat.Partition n) (l' : Nat.Partition m), l.parts ≠ l'.parts →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a partition $\\lambda$ with $m_i$ parts of size $i$, let $f_\\lambda(x)=\\sum_{i\\ge 1}m_i x^i$ be its partition polynomial",
+      "id": "partition-polynomial",
+      "lean_fragment": "noncomputable def dawseyPartitionPolynomial {n : ℕ} (l : Nat.Partition n) : Polynomial ℤ :=\n  (l.parts.map fun i => Polynomial.X ^ i).sum",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "let $\\operatorname{lg}(\\lambda)$ be its largest part.",
+      "id": "largest-part",
+      "lean_fragment": "def dawseyLargestPart {n : ℕ} (l : Nat.Partition n) : ℕ := l.parts.sup",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A partition of a nonnegative integer is a finite multiset of positive integers summing to that integer. The partition of $0$ is empty. For the formalization, set $\\operatorname{lg}(\\varnothing)=0$.",
+      "id": "partition-domain-and-empty-case",
+      "lean_fragment": "def dawseyLargestPart {n : ℕ} (l : Nat.Partition n) : ℕ := l.parts.sup\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n m : ℕ) (l : Nat.Partition n) (l' : Nat.Partition m), l.parts ≠ l'.parts →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is it true that for every such pair there exists a positive integer $d$ with $d\\le \\min\\{\\operatorname{lg}(\\lambda),\\operatorname{lg}(\\lambda')\\}$ such that",
+      "id": "positive-bounded-order",
+      "lean_fragment": "∃ d : ℕ, 0 < d ∧ d ≤ min (dawseyLargestPart l) (dawseyLargestPart l') ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nf_\\lambda^{(d)}(1)\\ne f_{\\lambda'}^{(d)}(1)?\n$$",
+      "id": "different-derivative-values",
+      "lean_fragment": "(Polynomial.derivative^[d] (dawseyPartitionPolynomial l)).eval 1 ≠\n        (Polynomial.derivative^[d] (dawseyPartitionPolynomial l')).eval 1",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-91f3b80b5553b695ec7b1afbdd2c55ea03030900",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Lean statement encodes the printed universal challenge using Nat.Partition and iterated derivatives over integer polynomials. It records the empty-part largest-part convention, and the separate proof candidate cites the pinned negation.",
+      "credit": "Madeline Locus Dawsey, Tyler Russell and Dannie Urban pose Question 9 in the 2022 Journal of Integer Sequences article. Proposition 10 gives a partial collision result. TrureTuring supplies the later complete formal refutation of the printed assertion at the cited fixed commit.",
+      "motivation": "Evaluation of a partition polynomial at 1 recovers length, and evaluation of its first derivative at 1 recovers size. The question tests whether positive-order derivative evaluations, with the printed bound, always distinguish unequal partitions.",
+      "statement": "Let $\\lambda$ and $\\lambda'$ be any two distinct integer partitions. For a partition $\\lambda$ with $m_i$ parts of size $i$, let $f_\\lambda(x)=\\sum_{i\\ge 1}m_i x^i$ be its partition polynomial and let $\\operatorname{lg}(\\lambda)$ be its largest part.\n\nIs it true that for every such pair there exists a positive integer $d$ with $d\\le \\min\\{\\operatorname{lg}(\\lambda),\\operatorname{lg}(\\lambda')\\}$ such that\n$$\nf_\\lambda^{(d)}(1)\\ne f_{\\lambda'}^{(d)}(1)?\n$$",
+      "title": "Dawsey–Russell–Urban Question 9 on derivative separation of integer partitions"
+    },
+    "zh": {
+      "contribution": "冻结 Lean 命题用自然数分拆和整数系数多项式的迭代导数记录原题的肯定命题，并明确空分拆的最大部件取 0。单独的解答候选引用固定上游的否证。",
+      "credit": "Madeline Locus Dawsey、Tyler Russell 和 Dannie Urban 在 2022 年期刊版提出问题 9，并在命题 10 中给出部分碰撞结果。印刷版完整全称断言的形式化否证由所引固定提交的 TrureTuring 声明给出。",
+      "motivation": "分拆多项式及其一阶导数在 1 处的值分别给出分拆长度和大小。问题 9 追问，在印刷版给定阶数上界下，正阶导数的取值能否总是区分任意两个不同分拆。",
+      "statement": "设 $\\lambda$ 和 $\\lambda'$ 是任意两个不同的整数分拆。若分拆 $\\lambda$ 中大小为 $i$ 的部件有 $m_i$ 个，则定义其分拆多项式为 $f_\\lambda(x)=\\sum_{i\\ge 1}m_i x^i$，并以 $\\operatorname{lg}(\\lambda)$ 表示其最大部件。\n\n是否对每一对这样的分拆，都存在正整数 $d$ 满足 $d\\le \\min\\{\\operatorname{lg}(\\lambda),\\operatorname{lg}(\\lambda')\\}$，使得\n$$\nf_\\lambda^{(d)}(1)\\ne f_{\\lambda'}^{(d)}(1)?\n$$",
+      "title": "Dawsey–Russell–Urban 问题 9：分拆多项式的导数能否区分整数分拆"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-112250-E0D5-DawseyRussellUrbanPartitionDerivativeQ9",
+  "review_scope": {
+    "boundary_cases": "The frozen largest part of the empty partition is zero and its polynomial is zero. No positive witness is admissible for a pair with minimum zero. For nonempty pairs the minimum bound is inclusive and order zero is excluded.",
+    "correspondence": {
+      "conclusion": "There exists one positive natural order at most the smaller largest part at which the two derivative evaluations at 1 are unequal. The affirmative universal assertion is the target.",
+      "correspondence": "Nat.Partition stores the multiset of positive parts, map followed by sum implements equation (1), the multiset supremum gives the largest part, and iterating the polynomial derivative d times then evaluating at 1 gives the printed quantities.",
+      "definitions": "Printed page 1 defines partitions including the empty partition of zero, page 2 equation (1) defines the unnormalized polynomial, and page 9 defines lg as the largest part. The frozen prose explicitly totalizes lg at the empty partition.",
+      "hypotheses": "The input consists of two arbitrary natural sizes with partitions of those sizes having unequal part multisets. Equal lengths and equal sizes are both permitted. The bounds on d are witness conditions.",
+      "reviewer": "site-review-FKLRNDR6UbJwbhHq-Tbyn0CoS5qgO2ItfOmrSe4_PqA",
+      "scope": "The target covers the numbered unrestricted Question 9. The same-size same-length refinement, the fixed-order collision search, and the fixed-size fixed-length separating-order refinement have their own scope in §3, pages 9–10.",
+      "source_statement": "Journal of Integer Sequences 25 (2022), Article 22.5.1, §3 Question 9, printed page 9. For any two unequal partitions, the question asks for a positive derivative order at most the smaller largest part that gives different values at 1."
+    },
+    "dependencies": "Mathlib provides Nat.Partition, multiset operations and polynomial differentiation and evaluation. The target imports Mathlib alone. The pinned TrureTuring theorem enters only through the separate Solution.lean candidate.",
+    "domains": "Sizes and orders are natural numbers. Each partition has a finite multiset of positive natural parts. Its polynomial and derivative evaluations at 1 have integer coefficients and values.",
+    "nonvacuity": "Unequal nonempty partitions of the same size exist, and for each nonempty pair the positive-order interval contains 1. The registered refutation concerns a pair of positive size with a nonempty admissible order interval.",
+    "preparer": "site-publication-91f3b80b5553b695ec7b1afbdd2c55ea03030900",
+    "reviewer": "site-review-FKLRNDR6UbJwbhHq-Tbyn0CoS5qgO2ItfOmrSe4_PqA",
+    "source_sha256": "c3482e70647a8a079dd3c814001405cf7b31a1e27e242822c2715ba86b080076",
+    "target_digest": "24e0ad279610dc1ada26d10247a9a474cafe06ad525e6fd140a0786f3e2c309b"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Madeline Locus Dawsey",
+      "Tyler Russell",
+      "Dannie Urban"
+    ],
+    "locator": "Journal of Integer Sequences 25 (2022), Article 22.5.1, §3, Question 9, printed p. 9, with §1 equation (1), p. 2.",
+    "path": "README.md",
+    "prior_credit": "Dawsey, Russell and Urban pose Question 9 without a complete answer and prove the partial collision result in Proposition 10. The fixed TrureTuring result refutes the printed universal statement using partitions (1,1) and (2).",
+    "revision": "91f3b80b5553b695ec7b1afbdd2c55ea03030900",
+    "sha256": "c3482e70647a8a079dd3c814001405cf7b31a1e27e242822c2715ba86b080076"
+  },
+  "source_digest": "c3482e70647a8a079dd3c814001405cf7b31a1e27e242822c2715ba86b080076",
+  "sources": {
+    "README.md": {
+      "sha256": "c3482e70647a8a079dd3c814001405cf7b31a1e27e242822c2715ba86b080076"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nnoncomputable def dawseyPartitionPolynomial {n : ℕ} (l : Nat.Partition n) : Polynomial ℤ :=\n  (l.parts.map fun i => Polynomial.X ^ i).sum\n\ndef dawseyLargestPart {n : ℕ} (l : Nat.Partition n) : ℕ := l.parts.sup\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n m : ℕ) (l : Nat.Partition n) (l' : Nat.Partition m), l.parts ≠ l'.parts →\n    ∃ d : ℕ, 0 < d ∧ d ≤ min (dawseyLargestPart l) (dawseyLargestPart l') ∧\n      (Polynomial.derivative^[d] (dawseyPartitionPolynomial l)).eval 1 ≠\n        (Polynomial.derivative^[d] (dawseyPartitionPolynomial l')).eval 1\n",
+    "state": "preparing",
+    "target_digest": "24e0ad279610dc1ada26d10247a9a474cafe06ad525e6fd140a0786f3e2c309b"
+  },
+  "target_id": "proposition"
+}

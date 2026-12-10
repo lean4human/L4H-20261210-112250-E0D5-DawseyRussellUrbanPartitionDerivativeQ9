@@ -24,6 +24,30 @@
           "value": "该问题研究分拆多项式在 1 处的正阶导数，在阶数不超过两个最大部件的较小值时，能否总是区分任意两个不同的整数分拆。"
         }
       },
+      "review": {
+        "boundary_cases": "The frozen largest part of the empty partition is zero and its polynomial is zero. No positive witness is admissible for a pair with minimum zero. For nonempty pairs the minimum bound is inclusive and order zero is excluded.",
+        "correspondence": {
+          "conclusion": "There exists one positive natural order at most the smaller largest part at which the two derivative evaluations at 1 are unequal. The affirmative universal assertion is the target.",
+          "correspondence": "Nat.Partition stores the multiset of positive parts, map followed by sum implements equation (1), the multiset supremum gives the largest part, and iterating the polynomial derivative d times then evaluating at 1 gives the printed quantities.",
+          "definitions": "Printed page 1 defines partitions including the empty partition of zero, page 2 equation (1) defines the unnormalized polynomial, and page 9 defines lg as the largest part. The frozen prose explicitly totalizes lg at the empty partition.",
+          "hypotheses": "The input consists of two arbitrary natural sizes with partitions of those sizes having unequal part multisets. Equal lengths and equal sizes are both permitted. The bounds on d are witness conditions.",
+          "reviewer": "site-review-FKLRNDR6UbJwbhHq-Tbyn0CoS5qgO2ItfOmrSe4_PqA",
+          "scope": "The target covers the numbered unrestricted Question 9. The same-size same-length refinement, the fixed-order collision search, and the fixed-size fixed-length separating-order refinement have their own scope in §3, pages 9–10.",
+          "source_statement": "Journal of Integer Sequences 25 (2022), Article 22.5.1, §3 Question 9, printed page 9. For any two unequal partitions, the question asks for a positive derivative order at most the smaller largest part that gives different values at 1."
+        },
+        "dependencies": "Mathlib provides Nat.Partition, multiset operations and polynomial differentiation and evaluation. The target imports Mathlib alone. The pinned TrureTuring theorem enters only through the separate Solution.lean candidate.",
+        "domains": "Sizes and orders are natural numbers. Each partition has a finite multiset of positive natural parts. Its polynomial and derivative evaluations at 1 have integer coefficients and values.",
+        "evidence": {
+          "audit_sha256": "ea14ad58f50a493c854f7dffad1dc21c9f04644609cd08fc1d4bbd4bb585ce01",
+          "owner_pull_request": 1,
+          "proposal_sha256": "edc19c4be8dd60936d5e8d4938b16e7e77b8f39a87e33795fdd6458337e9e7fd"
+        },
+        "nonvacuity": "Unequal nonempty partitions of the same size exist, and for each nonempty pair the positive-order interval contains 1. The registered refutation concerns a pair of positive size with a nonempty admissible order interval.",
+        "preparer": "site-publication-91f3b80b5553b695ec7b1afbdd2c55ea03030900",
+        "reviewer": "site-review-FKLRNDR6UbJwbhHq-Tbyn0CoS5qgO2ItfOmrSe4_PqA",
+        "source_sha256": "c3482e70647a8a079dd3c814001405cf7b31a1e27e242822c2715ba86b080076",
+        "target_digest": "24e0ad279610dc1ada26d10247a9a474cafe06ad525e6fd140a0786f3e2c309b"
+      },
       "source": {
         "authors": [
           "Madeline Locus Dawsey",
@@ -36,7 +60,7 @@
         "revision": "91f3b80b5553b695ec7b1afbdd2c55ea03030900",
         "sha256": "c3482e70647a8a079dd3c814001405cf7b31a1e27e242822c2715ba86b080076"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "24e0ad279610dc1ada26d10247a9a474cafe06ad525e6fd140a0786f3e2c309b"
     }
   }

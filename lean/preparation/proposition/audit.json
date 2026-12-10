@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Equal part multisets are excluded. Different multisets of the same size are allowed. A zero-size partition is covered by the separate empty-partition convention.",
+      "clause": "distinct-partition-pair",
+      "conclusion": "For every admissible pair the body must produce one positive bounded derivative order giving different evaluations.",
+      "definitions": "A non-increasing sequence of positive parts in the paper is determined by its multiset of parts, which is the data stored by Nat.Partition.",
+      "dependencies": "The pair and its inequality use Mathlib's Nat.Partition and multiset equality. The size index is the sum of the positive parts.",
+      "hypotheses": "The implication assumes exactly l.parts ≠ l'.parts. The sizes and the lengths may each coincide or differ.",
+      "nonvacuity": "The partitions (1,1) and (2) both have size 2 and have distinct multisets, so the premise is realizable even at the same positive size.",
+      "quantifiers": "The two size indices n and m and their respective partitions l and l' are universally and independently quantified, as in “any two unequal partitions.”",
+      "scope_and_credit": "This is the unrestricted pair in the printed Question 9 of Dawsey, Russell and Urban. The equal-size and equal-length discussion immediately before it is a separate refinement.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Beyond the largest part all multiplicities vanish, so the manuscript's sum from i ≥ 1 is the finite sum in equation (1). The empty multiset gives the zero polynomial.",
+      "clause": "partition-polynomial",
+      "conclusion": "The resulting integer polynomial is f indexed by the partition. Its derivative evaluations at 1 are integers and preserve the usual evaluation comparison over the reals.",
+      "definitions": "Collecting the monomials X^i from all occurrences of part i gives the coefficient m_i in the finite sum of equation (1).",
+      "dependencies": "The definition uses multiset map and sum and Mathlib's Polynomial ℤ. The integer coefficients agree with the paper's positive-part counts.",
+      "hypotheses": "Nat.Partition supplies positivity and a finite part multiset. Multiplicities are determined by that multiset and need no independent hypothesis.",
+      "nonvacuity": "The archived pairs (1,1) and (2) illustrate multiplicity two at exponent one and multiplicity one at exponent two, respectively.",
+      "quantifiers": "For each partition of each natural-number size the construction sums a single monomial for each occurrence of a positive part.",
+      "scope_and_credit": "The unnormalized partition polynomial is the construction cited and defined in the journal article, printed page 2, equation (1).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For an empty part multiset the natural supremum is zero, implementing the manuscript's explicitly stated totalization.",
+      "clause": "largest-part",
+      "conclusion": "The two largest parts enter the witness condition through their minimum, so either partition can limit the allowed derivative order.",
+      "definitions": "The supremum of a nonempty finite multiset of natural parts equals the largest part denoted lg in the paragraph preceding Question 9.",
+      "dependencies": "The maximum calculation uses the natural-number instance for the supremum of a multiset. The witness restriction uses Nat.min via min.",
+      "hypotheses": "Each genuine part is positive. The largest part is determined by the individual multiset, allowing the two largest parts to differ.",
+      "nonvacuity": "The two nonempty partitions in the registered refutation have respective largest parts one and two, so the smaller bound is positive.",
+      "quantifiers": "The same largest-part function is applied to each partition separately, with its own natural size index.",
+      "scope_and_credit": "The journal article introduces lg just before Question 9 on page 9. The value at the empty partition is an explicit formalization convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Two empty partitions have the same parts and are excluded by distinctness. An empty and a nonempty partition have different parts and are included.",
+      "clause": "partition-domain-and-empty-case",
+      "conclusion": "If a distinct pair includes an empty partition, its order bound is zero and it admits no positive derivative witness under the frozen convention.",
+      "definitions": "Nat.Partition encodes a finite multiset of positive parts whose sum is the size. Positivity forces the part multiset at size zero to be empty.",
+      "dependencies": "The empty case follows from the positive-part and sum invariants of Nat.Partition and the value of the natural multiset supremum on empty input.",
+      "hypotheses": "The frozen quantification has no positive-size restriction. It retains the requirement that the two multisets differ.",
+      "nonvacuity": "The source has unequal nonempty pairs, and the fixed upstream result explicitly uses two such partitions. Its refutation therefore also addresses the reading restricted to nonempty partitions.",
+      "quantifiers": "The pair quantifiers range over natural sizes including zero, and over all partitions of each size.",
+      "scope_and_credit": "Printed page 1 explicitly allows the empty partition of zero. The journal paragraph defining lg gives no value for empty input. The frozen manuscript clearly labels the chosen totalization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Order zero is excluded, the upper bound itself is allowed, and a zero minimum makes the admissible order set empty.",
+      "clause": "positive-bounded-order",
+      "conclusion": "Any proposed separating order must satisfy 1 ≤ d ≤ the smaller largest part and must also satisfy the comparison that follows.",
+      "definitions": "The condition 0 < d expresses positive integer order, and min gives the smaller of the two largest parts in the displayed inclusive upper bound.",
+      "dependencies": "The order constraint depends on the largest-part definitions and natural-number order. It uses the conjunction under the existential in the frozen proposition.",
+      "hypotheses": "Distinctness is the surrounding antecedent. Positivity and the bound on d are both obligations on the witness.",
+      "nonvacuity": "For any two nonempty partitions both maxima are positive and the interval of admissible orders includes d = 1.",
+      "quantifiers": "After the pair is chosen the target existentially quantifies one natural d. Its lower and upper bounds apply to that same witness.",
+      "scope_and_credit": "The exact inclusive min bound belongs to the numbered question on printed page 9. The separately proposed search at a prescribed order has its own quantifiers.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A first-order evaluation is the sum of parts, as stated on printed page 8. Order zero is excluded, and orders above either maximum are inadmissible.",
+      "clause": "different-derivative-values",
+      "conclusion": "The two integer values must be unequal. wishpool_target_prop is the affirmative statement posed as a question, and the candidate proves its negation.",
+      "definitions": "The parenthesized d in the superscript denotes the d-fold derivative. Both resulting polynomials are evaluated at the argument 1.",
+      "dependencies": "The expression uses iteration of Mathlib's Polynomial.derivative on the unnormalized integer polynomial and Polynomial.eval at 1.",
+      "hypotheses": "The comparison is required for a witness satisfying both the strict lower and inclusive upper order bounds under the distinctness antecedent.",
+      "nonvacuity": "Example 8 gives a distinct pair with a separating order of two. The fixed TrureTuring result supplies a different nonempty pair with equality at its only admissible order.",
+      "quantifiers": "The same existential d is used on both polynomials for each universally chosen distinct pair of partitions.",
+      "scope_and_credit": "Question 9 is credited to the article's authors. Proposition 10 provides second-order collisions at equal size and length. The fixed TrureTuring result refutes the full printed universal assertion.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "edc19c4be8dd60936d5e8d4938b16e7e77b8f39a87e33795fdd6458337e9e7fd",
+  "repository": "lean4human/L4H-20261210-112250-E0D5-DawseyRussellUrbanPartitionDerivativeQ9",
+  "reviewer_operation": "site-review-FKLRNDR6UbJwbhHq-Tbyn0CoS5qgO2ItfOmrSe4_PqA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The bilingual request, accepted content and frozen README were checked against the journal definition of a partition on page 1, equation (1) on page 2, and the full numbered Question 9 with its largest-part convention on page 9. The anchored clauses cover arbitrary independent size indices, part-multiset distinctness, the multiplicity polynomial, natural largest parts and the explicit empty convention, the positive inclusive minimum bound, and the inequality of the same derivative order evaluated at 1. The nearby same-size same-length, prescribed-order and minimum-order directions have separate paper coordinates. Proposition 10 is partial context and the pinned TrureTuring negation is distinct from the journal attribution.",
+  "source_digest": "c3482e70647a8a079dd3c814001405cf7b31a1e27e242822c2715ba86b080076",
+  "target_id": "proposition"
+}
