@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-112250-E0D5-DawseyRussellUrbanPartitionDerivativeQ9",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $\\lambda$ and $\\lambda'$ be any two distinct integer partitions. For a partition $\\lambda$ with $m_i$ parts of size $i$, let $f_\\lambda(x)=\\sum_{i\\ge 1}m_i x^i$ be its partition polynomial and let $\\operatorname{lg}(\\lambda)$ be its largest part.\n\nIs it true that for every such pair there exists a positive integer $d$ with $d\\le \\min\\{\\operatorname{lg}(\\lambda),\\operatorname{lg}(\\lambda')\\}$ such that\n$$\nf_\\lambda^{(d)}(1)\\ne f_{\\lambda'}^{(d)}(1)?\n$$",
+          "title": "Dawsey–Russell–Urban Question 9 on derivative separation of integer partitions",
+          "value": "This question asks whether positive-order derivatives of a partition polynomial at 1, up to the smaller of the two largest parts, always suffice to distinguish any two distinct integer partitions."
+        },
+        "zh": {
+          "statement": "设 $\\lambda$ 和 $\\lambda'$ 是任意两个不同的整数分拆。若分拆 $\\lambda$ 中大小为 $i$ 的部件有 $m_i$ 个，则定义其分拆多项式为 $f_\\lambda(x)=\\sum_{i\\ge 1}m_i x^i$，并以 $\\operatorname{lg}(\\lambda)$ 表示其最大部件。\n\n是否对每一对这样的分拆，都存在正整数 $d$ 满足 $d\\le \\min\\{\\operatorname{lg}(\\lambda),\\operatorname{lg}(\\lambda')\\}$，使得\n$$\nf_\\lambda^{(d)}(1)\\ne f_{\\lambda'}^{(d)}(1)?\n$$",
+          "title": "Dawsey–Russell–Urban 问题 9：分拆多项式的导数能否区分整数分拆",
+          "value": "该问题研究分拆多项式在 1 处的正阶导数，在阶数不超过两个最大部件的较小值时，能否总是区分任意两个不同的整数分拆。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Madeline Locus Dawsey",
+          "Tyler Russell",
+          "Dannie Urban"
+        ],
+        "locator": "Journal of Integer Sequences 25 (2022), Article 22.5.1, §3, Question 9, printed p. 9, with §1 equation (1), p. 2.",
+        "path": "README.md",
+        "prior_credit": "Dawsey, Russell and Urban pose Question 9 without a complete answer and prove the partial collision result in Proposition 10. The fixed TrureTuring result refutes the printed universal statement using partitions (1,1) and (2).",
+        "revision": "91f3b80b5553b695ec7b1afbdd2c55ea03030900",
+        "sha256": "c3482e70647a8a079dd3c814001405cf7b31a1e27e242822c2715ba86b080076"
+      },
+      "state": "preparing",
+      "target_digest": "24e0ad279610dc1ada26d10247a9a474cafe06ad525e6fd140a0786f3e2c309b"
+    }
+  }
 }
